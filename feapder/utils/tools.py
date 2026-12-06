@@ -2779,7 +2779,7 @@ def feishu_warning(message, message_prefix=None, rate_limit=None, url=None, user
         rate_limit: 频率限制（秒）
         url: 飞书机器人webhook地址
         user: {"open_id":"ou_xxxxx"}、{"user_id":"u_xxxxx"} 或列表，name为可选备注字段
-        level: 告警级别，支持 "debug"/"info"/"warning"/"error"，影响卡片头部颜色
+        level: 告警级别，支持 "info"/"warning"/"error"，影响卡片头部颜色。无法识别时按 info 取色
 
     Returns:
         True / False
@@ -2798,8 +2798,8 @@ def feishu_warning(message, message_prefix=None, rate_limit=None, url=None, user
     if isinstance(user, dict):
         user = [user] if user else []
 
-    level_colors = {"debug": "blue", "info": "green", "warning": "orange", "error": "red"}
-    color = level_colors.get((level or "info").lower(), "blue")
+    level_colors = {"info": "green", "warning": "orange", "error": "red"}
+    color = level_colors.get((level or "info").lower(), "green")
     title = message_prefix or "feapder报警系统"
 
     elements = []
@@ -2901,7 +2901,7 @@ def qmsg_warning(
         return False
 
 
-_LEVEL_PRIORITY = {"DEBUG": 10, "INFO": 20, "WARNING": 30, "ERROR": 40}
+_LEVEL_PRIORITY = {"INFO": 20, "WARNING": 30, "ERROR": 40}
 
 
 def send_msg(msg, level="INFO", message_prefix="", keyword="feapder报警系统\n"):
@@ -2909,14 +2909,14 @@ def send_msg(msg, level="INFO", message_prefix="", keyword="feapder报警系统\
 
     Args:
         msg: 报警内容
-        level: 报警级别，DEBUG / INFO / WARNING / ERROR；level 优先级 >= WARNING_LEVEL 时才会发送
+        level: 报警级别，INFO / WARNING / ERROR；优先级 >= WARNING_LEVEL 时才会发送。无法识别的等级按 INFO
         message_prefix: 报警前缀（用于频率去重和邮件标题等）
         keyword: 钉钉/企微/飞书/Qmsg 消息正文前的关键词
     """
-    threshold = (setting.WARNING_LEVEL or "DEBUG").upper()
+    threshold = (setting.WARNING_LEVEL or "INFO").upper()
     msg_level = (level or "INFO").upper()
     if threshold not in _LEVEL_PRIORITY:
-        threshold = "DEBUG"
+        threshold = "INFO"
     if msg_level not in _LEVEL_PRIORITY:
         msg_level = "INFO"
     if _LEVEL_PRIORITY[msg_level] < _LEVEL_PRIORITY[threshold]:
@@ -2935,7 +2935,7 @@ def send_msg(msg, level="INFO", message_prefix="", keyword="feapder报警系统\
         wechat_warning(keyword + msg, message_prefix=message_prefix)
 
     if setting.FEISHU_WARNING_URL:
-        feishu_warning(keyword + msg, message_prefix=message_prefix, level=level)
+        feishu_warning(keyword + msg, message_prefix=message_prefix, level=msg_level)
 
     if setting.QMSG_WARNING_URL:
         qmsg_warning(keyword + msg, message_prefix=message_prefix)

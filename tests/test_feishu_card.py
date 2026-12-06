@@ -41,15 +41,6 @@ def test_info():
     )
 
 
-def test_debug():
-    feishu_warning(
-        message="《测试爬虫》爬虫开始",
-        level="debug",
-        url=WEBHOOK_URL,
-        rate_limit=0,
-    )
-
-
 def test_at_user_open_id():
     feishu_warning(
         message="《测试爬虫》@指定人语法测试（open_id），请检查是否真的@到人",
@@ -83,9 +74,8 @@ if __name__ == "__main__":
     test_error()
     test_warning()
     test_info()
-    test_debug()
 
-    send_count = 4
+    send_count = 3
     if AT_USER_OPEN_ID.get("open_id"):
         test_at_user_open_id()
         send_count += 1

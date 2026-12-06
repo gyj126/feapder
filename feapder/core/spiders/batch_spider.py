@@ -671,7 +671,7 @@ class BatchSpider(BatchParser, Scheduler):
                 if not is_first_check:
                     if self._batch_timeout:  # 之前报警过已超时，现在已完成，发出恢复消息
                         self._batch_timeout = False
-                    self.send_msg(msg, level="debug")
+                    self.send_msg(msg, level="info")
 
                 # 判断下一批次是否到
                 if time_difference >= datetime.timedelta(days=self._batch_interval):
@@ -680,7 +680,7 @@ class BatchSpider(BatchParser, Scheduler):
 
                     msg = "《{}》下一批次开始".format(self._batch_name)
                     log.info(msg)
-                    self.send_msg(msg, level="debug")
+                    self.send_msg(msg, level="info")
 
                     # 初始化任务表状态
                     if self.init_task() != False:  # 更新失败返回False 其他返回True/None
@@ -710,7 +710,7 @@ class BatchSpider(BatchParser, Scheduler):
                     if not is_first_check:
                         self.send_msg(
                             "《{}》下次批次时间未到".format(self._batch_name),
-                            level="debug",
+                            level="info",
                         )
                     return True
 
