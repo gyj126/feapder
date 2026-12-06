@@ -468,7 +468,7 @@ class Scheduler(TailThread):
             )
 
             # 发送消息
-            self.send_msg("《%s》爬虫开始" % self._spider_name, level="debug")
+            self.send_msg("《%s》爬虫开始" % self._spider_name, level="info")
 
     def spider_end(self):
         self.record_end_time()
@@ -510,7 +510,7 @@ class Scheduler(TailThread):
             )
             log.info(msg)
 
-            self.send_msg(msg, level="debug")
+            self.send_msg(msg, level="info")
 
         if self._keep_alive:
             log.info("爬虫不自动结束， 等待下一轮任务...")

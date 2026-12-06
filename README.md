@@ -131,7 +131,7 @@ METRICS_RUNTIME_INTERVAL = 10
 
 告警相关逻辑做了以下调整：
 
-- `WARNING_LEVEL` 改为阈值语义，支持 `DEBUG / INFO / WARNING / ERROR`。
+- `WARNING_LEVEL` 为阈值语义，支持 `INFO / WARNING / ERROR`，默认 `INFO` 全量发送。
 - 失败请求数报警文案从“失败任务数”调整为“失败请求数”。
 - 新增请求成功率报警：
   - `WARNING_SUCCESS_RATE`

@@ -209,14 +209,14 @@ QMSG_WARNING_BOT = ""  # 机器人的QQ号
 # 时间间隔
 WARNING_INTERVAL = 3600  # 相同报警的报警时间间隔，防止刷屏; 0表示不去重
 """
-报警级别阈值，可选 DEBUG / INFO / WARNING / ERROR；优先级 >= 该阈值的告警才会发送
-- DEBUG  : 仅供调试
-- INFO   : 提示信息，需要关注
-- WARNING: 工作时间处理
-- ERROR  : 必须立即处理
-默认 DEBUG 即全量发送，由使用者按需调整阈值
+报警级别阈值，可选 INFO / WARNING / ERROR；优先级 >= 该阈值的告警才会发送
+- INFO   : 不影响爬虫运行的提示
+- WARNING: 需要人工介入
+- ERROR  : 爬虫宕机或停滞
+默认 INFO 即全量发送，由使用者按需调整阈值
+无法识别的阈值按全量发送，无法识别的消息等级按 INFO
 """
-WARNING_LEVEL = "DEBUG"
+WARNING_LEVEL = "INFO"
 WARNING_FAILED_COUNT = 1000  # 失败请求数 超过WARNING_FAILED_COUNT则报警
 WARNING_SUCCESS_RATE = 0.8  # 请求成功率低于WARNING_SUCCESS_RATE则报警
 WARNING_SUCCESS_RATE_MIN_COUNT = 100  # 请求成功率报警最小统计样本数，低于此值不报警
